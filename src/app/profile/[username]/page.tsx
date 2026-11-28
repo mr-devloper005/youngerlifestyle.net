@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Calendar, FileText, Globe, Mail, MapPin, Phone, Sparkles, Tag, UserRound } from "lucide-react";
+import { FileText, Globe, Mail, MapPin, Phone, Sparkles, Tag, UserRound } from "lucide-react";
 import { Footer } from "@/components/shared/footer";
 import { NavbarShell } from "@/components/shared/navbar-shell";
 import { ContentImage } from "@/components/shared/content-image";
@@ -101,15 +101,6 @@ export default async function ProfileDetailPage({ params }: { params: Promise<{ 
   const highlights = Array.isArray(content.highlights)
     ? (content.highlights as unknown[]).filter((h): h is string => typeof h === "string" && h.trim().length > 0)
     : [];
-
-  const published =
-    typeof post.publishedAt === "string"
-      ? new Date(post.publishedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
-      : null;
-  const updated =
-    typeof post.updatedAt === "string"
-      ? new Date(post.updatedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
-      : null;
 
   const tags = Array.isArray(post.tags) ? post.tags : [];
 
@@ -273,18 +264,6 @@ export default async function ProfileDetailPage({ params }: { params: Promise<{ 
             <div className="rounded-[1.25rem] border border-neutral-200 bg-white p-6 shadow-sm">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">At a glance</p>
               <dl className="mt-4 space-y-4 text-sm">
-                {(published || updated) && (
-                  <div>
-                    <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-neutral-500">
-                      <Calendar className="h-3.5 w-3.5" />
-                      Activity
-                    </dt>
-                    <dd className="mt-1 space-y-1 text-neutral-700">
-                      {published ? <p>Published {published}</p> : null}
-                      {updated ? <p>Updated {updated}</p> : null}
-                    </dd>
-                  </div>
-                )}
                 {email ? (
                   <div>
                     <dt className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-neutral-500">
